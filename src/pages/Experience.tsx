@@ -27,7 +27,7 @@ const Experience = () => {
                 <div className="relative">
                     <div className="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-violet-500 via-fuchsia-500 to-cyan-400 md:left-[15px]" />
                     <ul className="space-y-12">
-                        {experience.map((job, i) => (
+                        {experience.map((job) => (
                             <li
                                 key={job.title + job.period}
                                 className="relative pl-10 md:pl-12"
