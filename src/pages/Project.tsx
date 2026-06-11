@@ -32,7 +32,7 @@ const projects = [
             "JavaScript",
             "TailwindCSS",
         ],
-        live: "https://intervai-a.vercel.app/",
+        live: "https://interview-iq-puce.vercel.app/",
         code: "https://github.com/Aditya-coder1235/InterviewIQ",
     },
     {
