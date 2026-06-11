@@ -17,7 +17,7 @@ const Experience = () => {
     return (
         <div className="mt-12">
             <div className="mx-auto max-w-3xl">
-                <div className="mb-14">
+                <div className="mb-14 ms-29 md:ms-0">
                     <h2 className="font-display text-3xl font-semibold tracking-tight text-zinc-900 dark:text-white md:text-4xl">
                         Experience
                     </h2>
@@ -25,14 +25,14 @@ const Experience = () => {
                 </div>
 
                 <div className="relative">
-                    <div className="absolute left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-violet-500 via-fuchsia-500 to-cyan-400 md:left-[15px]" />
+                    <div className="absolute left-[28px] top-2 bottom-2 w-px bg-gradient-to-b from-violet-500 via-fuchsia-500 to-cyan-400 md:left-[15px]" />
                     <ul className="space-y-12">
                         {experience.map((job) => (
                             <li
                                 key={job.title + job.period}
                                 className="relative pl-10 md:pl-12"
                             >
-                                <span className="absolute left-0 top-1.5 flex h-6 w-6 items-center justify-center md:top-2">
+                                <span className="absolute left-4 md:left-1 top-1.5 flex h-6 w-6 items-center justify-center md:top-2">
                                     <span className="h-3 w-3 rounded-full bg-gradient-to-br from-violet-400 to-cyan-400 shadow-[0_0_20px_rgba(167,139,250,0.8)] ring-4 ring-violet-500/20" />
                                 </span>
                                 <div className="glass rounded-2xl p-6 md:p-8">

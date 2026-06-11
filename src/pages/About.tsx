@@ -59,7 +59,7 @@ const About = () => {
                         </div>
                     </div>
 
-                    <div className="flex-1">
+                    <div className="flex-1 ps-5">
                         <h2 className="text-3xl font-semibold text-zinc-900 dark:text-white mb-1">
                             Aditya{" "}
                             <span className="bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
