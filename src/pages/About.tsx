@@ -36,9 +36,9 @@ const About = () => {
     return (
         <div>
                 <div className="text-center mb-14">
-                    <h3 className="text-3xl font-semibold text-zinc-900 dark:text-white">
+                    <h2 className="text-3xl font-semibold text-zinc-900 dark:text-white">
                         About Me
-                    </h3>
+                    </h2>
                     <div className="mx-auto mt-3 h-1 w-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-500" />
                 </div>
 
@@ -53,6 +53,9 @@ const About = () => {
                                 <img
                                     src="/Adi.png"
                                     alt="Aditya Girawale"
+                                    width="224"
+                                    height="256"
+                                    loading="eager"
                                     className="w-full h-full object-cover object-top"
                                 />
                             </div>
@@ -60,12 +63,12 @@ const About = () => {
                     </div>
 
                     <div className="flex-1 ps-5">
-                        <h2 className="text-3xl font-semibold text-zinc-900 dark:text-white mb-1">
+                        <h3 className="text-3xl font-semibold text-zinc-900 dark:text-white mb-1">
                             Aditya{" "}
                             <span className="bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
                                 Girawale
                             </span>
-                        </h2>
+                        </h3>
                         <p className="text-sm text-purple-500 font-medium mb-4">
                             Full Stack Developer · MERN Stack
                         </p>

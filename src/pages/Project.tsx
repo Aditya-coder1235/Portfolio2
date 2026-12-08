@@ -99,6 +99,9 @@ const Project = () => {
                                 <img
                                     src={image}
                                     alt={title}
+                                    width="640"
+                                    height="384"
+                                    loading="lazy"
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 />
                             </div>

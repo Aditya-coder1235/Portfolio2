@@ -8,34 +8,35 @@ const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const links = [
-        { href: "#home", label: "Home" },
-        { href: "#about", label: "About me" },
-        { href: "#project", label: "Projects" },
-        { href: "#contact", label: "Contact" },
-        { href: "https://drive.google.com/drive/u/0/my-drive", label: "Resume" },
+        { href: "#home", label: "Home", external: false },
+        { href: "#about", label: "About me", external: false },
+        { href: "#project", label: "Projects", external: false },
+        { href: "#contact", label: "Contact", external: false },
+        { href: "https://drive.google.com/drive/u/0/my-drive", label: "Resume", external: true },
     ];
 
     return (
-        <nav className="relative">
+        <nav className="sticky top-0 z-50 border-b border-transparent bg-white/90 backdrop-blur dark:bg-black/90" aria-label="Primary navigation">
           
             <div className="flex justify-between items-center h-16 px-4 md:px-8">
             
-                <h2 className="text-sm md:text-xl font-bold">
+                <a href="#top" className="text-sm md:text-xl font-bold" aria-label="Aditya Girawale home">
                     Aditya{" "}
                     <span className="bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
                         Girawale
                     </span>
-                </h2>
+                </a>
 
              
                 <div className="hidden md:flex gap-15 text-sm">
-                    {links.map(({ href, label }) => (
+                    {links.map(({ href, label, external }) => (
                         <a
                             key={href}
                             href={href}
+                            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                             className="hover:underline hover:decoration-purple-500 transition-colors"
                         >
-                            {label}
+                            {label}{" "}
                         </a>
                     ))}
                 </div>
@@ -80,10 +81,11 @@ const Navbar = () => {
                 <div className="md:hidden absolute top-16 left-0 right-0 z-50 px-4 pb-4 pt-2
                     bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-700 shadow-md">
                     <div className="flex flex-col gap-3 text-sm">
-                        {links.map(({ href, label }) => (
+                        {links.map(({ href, label, external }) => (
                             <a
                                 key={href}
                                 href={href}
+                                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                                 onClick={() => setMenuOpen(false)}
                                 className="py-1 hover:underline hover:decoration-purple-500 transition-colors"
                             >

@@ -1,17 +1,38 @@
+import { lazy, Suspense, useEffect, useState } from "react";
 import { GitHubCalendar } from "react-github-calendar";
 import Navbar from "./components/Navbar";
-import About from "./pages/About";
-import { Contact } from "./pages/Contact";
-import Experience from "./pages/Experience";
-import Home from "./pages/Home";
-import Project from "./pages/Project";
 import { Footer } from "./components/Footer";
+import { ArrowUp } from "lucide-react";
+
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() =>
+  import("./pages/Contact").then((module) => ({ default: module.Contact })),
+);
+const Experience = lazy(() => import("./pages/Experience"));
+const Home = lazy(() => import("./pages/Home"));
+const Project = lazy(() => import("./pages/Project"));
 
 const App = () => {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 600);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-      <div className="bg-white text-black dark:bg-black dark:text-white">
+      <div id="top" className="bg-white text-black dark:bg-black dark:text-white">
+          <a
+              href="#main-content"
+              className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white focus:translate-y-0"
+          >
+              Skip to main content
+          </a>
           <Navbar />
-          <main>
+          <Suspense fallback={<div className="min-h-[40vh]" aria-label="Loading content" />}>
+          <main id="main-content">
               <section id="home">
                   <Home />
               </section>
@@ -37,19 +58,6 @@ const App = () => {
                   </div>
 
                   <div className="max-w-4xl mx-auto flex flex-col items-center gap-8">
-                      <div className="flex flex-wrap justify-center gap-4">
-                          <img
-                              src="https://github-readme-stats.vercel.app/api?username=Aditya-coder1235&show_icons=true&theme=transparent&hide_border=true&title_color=a855f7&icon_color=a855f7&text_color=71717a"
-                              alt="GitHub Stats"
-                              className="h-40"
-                          />
-                          <img
-                              src="https://github-readme-stats.vercel.app/api/top-langs/?username=Aditya-coder1235&layout=compact&theme=transparent&hide_border=true&title_color=a855f7&text_color=71717a"
-                              alt="Top Languages"
-                              className="h-40"
-                          />
-                      </div>
-
                       <div className="w-full rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/60 p-6">
                           <GitHubCalendar
                               username="Aditya-coder1235"
@@ -78,11 +86,22 @@ const App = () => {
                   </div>
               </section>
 
-              <section id="contact">
+              <div>
                   <Contact />
-              </section>
+              </div>
           </main>
+          </Suspense>
           <Footer/>
+          {showScrollTop && (
+              <button
+                  type="button"
+                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  className="fixed bottom-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-purple-600 text-white shadow-lg transition hover:bg-purple-700"
+                  aria-label="Scroll to top"
+              >
+                  <ArrowUp size={20} />
+              </button>
+          )}
       </div>
   );
 };

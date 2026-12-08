@@ -46,12 +46,6 @@ export function Contact() {
         >
             <div className="mx-auto max-w-5xl">
                 <div className="mb-12 text-center">
-                    <div className="text-center mb-14">
-                        <h2 className="text-3xl font-semibold text-zinc-900 dark:text-white">
-                            Contact
-                        </h2>
-                        <div className="mx-auto mt-3 h-1 w-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-500" />
-                    </div>
                     <h2 className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-white md:text-4xl">
                         Let&apos;s build something memorable
                     </h2>
@@ -64,6 +58,7 @@ export function Contact() {
                 <div className="grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-start">
                     <form
                         onSubmit={handleSubmit}
+                        action="#contact"
                         className="space-y-5 rounded-3xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/60 p-8 md:p-10"
                     >
                         <div>
@@ -71,11 +66,14 @@ export function Contact() {
                                 htmlFor="name"
                                 className="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-500"
                             >
-                                Name
+                                Name <span aria-hidden="true" className="text-purple-600">*</span>
                             </label>
                             <input
                                 id="name"
                                 name="name"
+                                type="text"
+                                autoComplete="name"
+                                maxLength={80}
                                 required
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
@@ -89,12 +87,14 @@ export function Contact() {
                                 htmlFor="email"
                                 className="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-500"
                             >
-                                Email
+                                Email <span aria-hidden="true" className="text-purple-600">*</span>
                             </label>
                             <input
                                 id="email"
                                 name="email"
                                 type="email"
+                                autoComplete="email"
+                                maxLength={254}
                                 required
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
@@ -108,11 +108,13 @@ export function Contact() {
                                 htmlFor="message"
                                 className="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-500"
                             >
-                                Message
+                                Message <span aria-hidden="true" className="text-purple-600">*</span>
                             </label>
                             <textarea
                                 id="message"
                                 name="message"
+                                autoComplete="off"
+                                maxLength={2000}
                                 required
                                 rows={5}
                                 value={message}
@@ -120,6 +122,11 @@ export function Contact() {
                                 className="w-full resize-none rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-3 text-sm text-zinc-900 dark:text-white outline-none ring-purple-500/30 transition placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:ring-2 focus:border-purple-400"
                                 placeholder="Tell me about your project..."
                             />
+                        </div>
+
+                        <div className="hidden" aria-hidden="true">
+                            <label htmlFor="website">Website</label>
+                            <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                         </div>
 
                         <button
@@ -154,7 +161,7 @@ export function Contact() {
                                             key={s.label}
                                             href={s.href}
                                             target="_blank"
-                                            rel="noreferrer"
+                                            rel="noopener noreferrer"
                                             aria-label={s.label}
                                             className="flex h-12 w-12 items-center justify-center rounded-2xl 
                                                        border border-zinc-200 dark:border-zinc-700
@@ -176,6 +183,8 @@ export function Contact() {
                                 <a
                                     className="font-semibold text-purple-600 dark:text-purple-400 underline decoration-purple-400/40 underline-offset-4 transition hover:decoration-purple-500"
                                     href="mailto:adityagirawale@gmail.com"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     adityagirawale@gmail.com
                                 </a>
