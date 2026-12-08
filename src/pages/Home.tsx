@@ -19,7 +19,7 @@ const Home = () => {
               </p>
               <div className="flex items-center gap-3 mt-6 justify-center">
                   <a
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-lg 
+                      className="flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 rounded-lg 
                      min-h-11 items-center justify-center bg-purple-600 hover:bg-purple-700 active:scale-95
                      text-white text-sm font-medium transition-all duration-200
                      cursor-pointer"

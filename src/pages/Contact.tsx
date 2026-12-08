@@ -118,12 +118,20 @@ export function Contact() {
 
                         <div className="hidden" aria-hidden="true">
                             <label htmlFor="website">Website</label>
-                            <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                            <input
+                                id="website"
+                                name="website"
+                                type="text"
+                                maxLength={80}
+                                tabIndex={-1}
+                                autoComplete="off"
+                                data-bot-protection="honeypot"
+                            />
                         </div>
 
                         <button
                             type="submit"
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-purple-600 hover:bg-purple-700 active:scale-95 py-3.5 text-sm font-semibold text-white transition-all duration-200 cursor-pointer"
+                            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-purple-600 hover:bg-purple-700 active:scale-95 py-3.5 text-sm font-semibold text-white transition-all duration-200 cursor-pointer"
                         >
                             <HiPaperAirplane className="text-lg" />
                             Send Message
@@ -173,7 +181,7 @@ export function Contact() {
                             <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
                                 Prefer email? Ping me at{" "}
                                 <a
-                                    className="font-semibold text-purple-600 dark:text-purple-400 underline decoration-purple-400/40 underline-offset-4 transition hover:decoration-purple-500"
+                                    className="inline-flex min-h-11 items-center font-semibold text-purple-600 dark:text-purple-400 underline decoration-purple-400/40 underline-offset-4 transition hover:decoration-purple-500"
                                     href="mailto:adityagirawale@gmail.com"
                                     target="_blank"
                                     rel="noopener noreferrer"

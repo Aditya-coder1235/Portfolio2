@@ -16,7 +16,8 @@ const Navbar = () => {
     ];
 
     return (
-        <nav className="sticky top-0 z-50 border-b border-transparent bg-white/90 backdrop-blur dark:bg-black/90" aria-label="Primary navigation">
+        <header className="sticky top-0 z-50 border-b border-transparent bg-white/90 backdrop-blur dark:bg-black/90">
+        <nav className="relative" aria-label="Primary navigation">
           
             <div className="flex justify-between items-center h-16 px-4 md:px-8">
             
@@ -34,7 +35,7 @@ const Navbar = () => {
                             key={href}
                             href={href}
                             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                            className="hover:underline hover:decoration-purple-500 transition-colors"
+                            className="inline-flex min-h-11 items-center px-1 hover:underline hover:decoration-purple-500 transition-colors"
                         >
                             {label}{" "}
                         </a>
@@ -87,7 +88,7 @@ const Navbar = () => {
                                 href={href}
                                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                                 onClick={() => setMenuOpen(false)}
-                                className="py-1 hover:underline hover:decoration-purple-500 transition-colors"
+                                className="inline-flex min-h-11 items-center py-1 hover:underline hover:decoration-purple-500 transition-colors"
                             >
                                 {label}
                             </a>
@@ -96,6 +97,7 @@ const Navbar = () => {
                 </div>
             )}
         </nav>
+        </header>
     );
 };
 

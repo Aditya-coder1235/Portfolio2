@@ -64,7 +64,7 @@ const projects = [
     },
 
     {
-        image: "/youTube.webp",
+        image: null,
         title: "YouTube Clone",
         description:
             "MERN stack video platform with upload, streaming, likes, comments, and role-based access control with a responsive UI.",
@@ -95,17 +95,23 @@ const Project = () => {
                            hover:shadow-lg hover:shadow-purple-500/10
                            transition-all duration-300"
                         >
-                            <div className="overflow-hidden h-48 bg-zinc-100 dark:bg-zinc-900">
-                                <img
-                                    src={image.replace(".png", ".webp")}
-                                    alt={title}
-                                    width="640"
-                                    height="384"
-                                    loading={title === "DevConnect" ? "eager" : "lazy"}
-                                    fetchPriority={title === "DevConnect" ? "high" : "auto"}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                />
-                            </div>
+                            {image ? (
+                                <div className="overflow-hidden h-48 bg-zinc-100 dark:bg-zinc-900">
+                                    <img
+                                        src={image}
+                                        alt={title}
+                                        width="640"
+                                        height="384"
+                                        loading={title === "DevConnect" ? "eager" : "lazy"}
+                                        fetchPriority={title === "DevConnect" ? "high" : "auto"}
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                </div>
+                            ) : (
+                                <div className="flex h-48 items-center justify-center bg-gradient-to-br from-zinc-100 to-purple-100 text-lg font-semibold text-zinc-800 dark:from-zinc-900 dark:to-purple-950 dark:text-white">
+                                    YouTube Clone
+                                </div>
+                            )}
 
                             <div className="flex flex-col flex-1 p-5 gap-3">
                                 <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">
