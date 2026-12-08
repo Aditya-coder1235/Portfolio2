@@ -2,7 +2,7 @@ import { ExternalLink, GitBranch } from "lucide-react";
 
 const projects = [
     {
-        image: "/devconnect.png",
+        image: "/devconnect.webp",
         title: "DevConnect",
         description:
             "DevConnect is a full-stack developer collaboration platform where developers can showcase their projects and find teammates. It features real-time chat, live collaborative coding, project exploration, and team joining — built for developers who want to build together.",
@@ -19,7 +19,7 @@ const projects = [
         code: "https://github.com/Aditya-coder1235/DevConnect",
     },
     {
-        image: "/intervai.png",
+        image: "/intervai.webp",
         title: "IntervAI",
         description:
             "IntervAI is an AI-powered mock interview platform built on the MERN stack. It leverages the OpenAI API to generate role-specific interview questions, accepts user responses, and provides instant scoring with feedback — helping developers prepare for real interviews with confidence.",
@@ -36,7 +36,7 @@ const projects = [
         code: "https://github.com/Aditya-coder1235/InterviewIQ",
     },
     {
-        image: "/messmate.png",
+        image: "/messmate.webp",
         title: "MessMate",
         description:
             "MessMate is a MERN stack platform that bridges mess owners and students. Mess owners can publish their daily menu, pricing, and contact details, while students can browse nearby messes and connect directly — making the search for the perfect mess simple and fast.",
@@ -45,7 +45,7 @@ const projects = [
         code: "https://github.com/Aditya-coder1235/MessMate",
     },
     {
-        image: "/learnify.png",
+        image: "/learnify.webp",
         title: "Learnify Education Platform",
         description:
             "Learnify is a full-stack education platform where admins can upload and manage courses while students can browse, enroll, and learn at their own pace. Built on the MERN stack with role-based access, it delivers a clean and structured online learning experience.",
@@ -54,7 +54,7 @@ const projects = [
         code: "https://github.com/Aditya-coder1235/udemy-clone",
     },
     {
-        image: "/project.png",
+        image: "/project.webp",
         title: "Wonderlust",
         description:
             "A full-stack travel and stay booking web app inspired by Airbnb. Users can explore, create, and manage listings with authentication and reviews.",
@@ -64,7 +64,7 @@ const projects = [
     },
 
     {
-        image: "/youTube.png",
+        image: "/youTube.webp",
         title: "YouTube Clone",
         description:
             "MERN stack video platform with upload, streaming, likes, comments, and role-based access control with a responsive UI.",
@@ -97,11 +97,12 @@ const Project = () => {
                         >
                             <div className="overflow-hidden h-48 bg-zinc-100 dark:bg-zinc-900">
                                 <img
-                                    src={image}
+                                    src={image.replace(".png", ".webp")}
                                     alt={title}
                                     width="640"
                                     height="384"
-                                    loading="lazy"
+                                    loading={title === "DevConnect" ? "eager" : "lazy"}
+                                    fetchPriority={title === "DevConnect" ? "high" : "auto"}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                 />
                             </div>

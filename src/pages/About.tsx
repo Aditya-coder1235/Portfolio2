@@ -51,7 +51,7 @@ const About = () => {
                         shadow-lg overflow-hidden"
                             >
                                 <img
-                                    src="/Adi.png"
+                                    src="/Adi.webp"
                                     alt="Aditya Girawale"
                                     width="224"
                                     height="256"
@@ -75,7 +75,7 @@ const About = () => {
 
                         <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
                             Hello! I'm Aditya — a passionate Full Stack
-                            Developer from Pune, India. I specialize in building
+                            Developer from Pune, India. I specialise in building
                             modern, responsive web applications using the MERN
                             stack. I love turning ideas into real, working
                             products with clean code and thoughtful design.

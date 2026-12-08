@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
 
 export function Footer() {
     return (
@@ -25,15 +25,6 @@ export function Footer() {
                         className="text-zinc-500 hover:text-purple-600 dark:text-zinc-400 dark:hover:text-purple-400 transition-colors"
                     >
                         <FaGithub size={18} />
-                    </a>
-                    <a
-                        href="https://www.linkedin.com/in/aditya-girawale"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="LinkedIn"
-                        className="text-zinc-500 hover:text-purple-600 dark:text-zinc-400 dark:hover:text-purple-400 transition-colors"
-                    >
-                        <FaLinkedin size={18} />
                     </a>
                     
                 </div>

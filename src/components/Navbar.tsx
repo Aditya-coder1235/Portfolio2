@@ -49,7 +49,7 @@ const Navbar = () => {
                         role="switch"
                         aria-checked={isDark}
                         aria-label="Toggle theme"
-                        className={`relative w-14 h-7 rounded-full border transition-colors duration-300 cursor-pointer
+                        className={`relative w-14 h-11 rounded-full border transition-colors duration-300 cursor-pointer
                             ${isDark ? "bg-zinc-800 border-zinc-600" : "bg-zinc-100 border-zinc-300"}`}
                     >
                         <span
@@ -68,7 +68,7 @@ const Navbar = () => {
                     
                     <button
                         onClick={() => setMenuOpen((prev) => !prev)}
-                        className="md:hidden p-1 rounded-md"
+                        className="md:hidden min-h-11 min-w-11 p-2 rounded-md"
                         aria-label="Toggle menu"
                     >
                         {menuOpen ? <X size={22} /> : <Menu size={22} />}
